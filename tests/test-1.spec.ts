@@ -1,0 +1,230 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+  await page.getByRole('link', { name: ' get started ' }).click();
+  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+  await page.getByText('Playwright Test is an end-to-').click();
+  await expect(page.getByRole('article')).toContainText('Playwright Test is an end-to-end test framework for modern web apps. It bundles test runner, assertions, isolation, parallelization and rich tooling. Playwright supports Chromium, WebKit and Firefox on Windows, Linux and macOS, locally or in CI, headless or headed, with native mobile emulation for Chrome (Android) and Mobile Safari.');
+  await page.getByRole('link', { name: 'How to install Playwright' }).click();
+  await expect(page.getByRole('article')).toMatchAriaSnapshot(`
+    - heading "Installation" [level=1]
+    - heading "IntroductionDirect link to Introduction" [level=2]:
+      - text: ""
+      - link "Direct link to Introduction":
+        - /url: "#introduction"
+        - text: ""
+    - paragraph: Playwright Test is an end-to-end test framework for modern web apps. It bundles test runner, assertions, isolation, parallelization and rich tooling. Playwright supports Chromium, WebKit and Firefox on Windows, Linux and macOS, locally or in CI, headless or headed, with native mobile emulation for Chrome (Android) and Mobile Safari.
+    - paragraph:
+      - strong: You will learn
+    - list:
+      - listitem:
+        - link "How to install Playwright":
+          - /url: /docs/intro#installing-playwright
+      - listitem:
+        - link "What's installed":
+          - /url: /docs/intro#whats-installed
+      - listitem:
+        - link "How to run the example test":
+          - /url: /docs/intro#running-the-example-test
+      - listitem:
+        - link "How to open the HTML test report":
+          - /url: /docs/intro#html-test-reports
+    - heading "Installing PlaywrightDirect link to Installing Playwright" [level=2]:
+      - text: ""
+      - link "Direct link to Installing Playwright":
+        - /url: "#installing-playwright"
+        - text: ""
+    - paragraph: Get started by installing Playwright using one of the following methods.
+    - heading "Using npm, yarn or pnpmDirect link to Using npm, yarn or pnpm" [level=3]:
+      - text: ""
+      - link "Direct link to Using npm, yarn or pnpm":
+        - /url: "#using-npm-yarn-or-pnpm"
+        - text: ""
+    - paragraph: The command below either initializes a new project or adds Playwright to an existing one.
+    - tablist:
+      - tab "npm" [selected]
+      - tab "yarn"
+      - tab "pnpm"
+    - tabpanel:
+      - code: npm init playwright@latest
+      - button "Copy code to clipboard"
+    - paragraph: "When prompted, choose / confirm:"
+    - list:
+      - listitem: "TypeScript or JavaScript (default: TypeScript)"
+      - listitem:
+        - text: "Tests folder name (default:"
+        - code: tests
+        - text: ", or"
+        - code: e2e
+        - text: if
+        - code: tests
+        - text: already exists)
+      - listitem: Add a GitHub Actions workflow (recommended for CI)
+      - listitem: "Install Playwright browsers (default: yes)"
+    - paragraph: You can re-run the command later; it does not overwrite existing tests.
+    - heading "Using the VS Code ExtensionDirect link to Using the VS Code Extension" [level=3]:
+      - text: ""
+      - link "Direct link to Using the VS Code Extension":
+        - /url: "#using-the-vs-code-extension"
+        - text: ""
+    - paragraph:
+      - text: You can also create and run tests with the
+      - link "VS Code Extension":
+        - /url: /docs/getting-started-vscode
+      - text: .
+    - heading "What's InstalledDirect link to What's Installed" [level=2]:
+      - text: ""
+      - link "Direct link to What's Installed":
+        - /url: "#whats-installed"
+        - text: ""
+    - paragraph: Playwright downloads required browser binaries and creates the scaffold below.
+    - code: "playwright.config.ts # Test configuration package.json package-lock.json # Or yarn.lock / pnpm-lock.yaml tests/ example.spec.ts # Minimal example test"
+    - button "Copy code to clipboard"
+    - paragraph:
+      - text: The
+      - link "playwright.config":
+        - /url: /docs/test-configuration
+      - text: "centralizes configuration: target browsers, timeouts, retries, projects, reporters and more. In existing projects dependencies are added to your current"
+      - code: package.json
+      - text: .
+    - paragraph:
+      - code: tests/
+      - text: contains a minimal starter test.
+    - heading "Running the Example TestDirect link to Running the Example Test" [level=2]:
+      - text: ""
+      - link "Direct link to Running the Example Test":
+        - /url: "#running-the-example-test"
+        - text: ""
+    - paragraph:
+      - text: By default tests run headless in parallel across Chromium, Firefox and WebKit (configurable in
+      - link "playwright.config":
+        - /url: /docs/test-configuration
+      - text: ). Output and aggregated results display in the terminal.
+    - tablist:
+      - tab "npm" [selected]
+      - tab "yarn"
+      - tab "pnpm"
+    - tabpanel:
+      - code: npx playwright test
+      - button "Copy code to clipboard"
+    - paragraph:
+      - img "tests running in command line"
+    - paragraph: "Tips:"
+    - list:
+      - listitem:
+        - text: "See the browser window: add"
+        - code: "--headed"
+        - text: .
+      - listitem:
+        - text: "Run a single project/browser:"
+        - code: "--project=chromium"
+        - text: .
+      - listitem:
+        - text: "Run one file:"
+        - code: npx playwright test tests/example.spec.ts
+        - text: .
+      - listitem:
+        - text: "Open testing UI:"
+        - code: "--ui"
+        - text: .
+    - paragraph:
+      - text: See
+      - link "Running Tests":
+        - /url: /docs/running-tests
+      - text: for details on filtering, headed mode, sharding and retries.
+    - heading "HTML Test ReportsDirect link to HTML Test Reports" [level=2]:
+      - text: ""
+      - link "Direct link to HTML Test Reports":
+        - /url: "#html-test-reports"
+        - text: ""
+    - paragraph:
+      - text: After a test run, the
+      - link "HTML Reporter":
+        - /url: /docs/test-reporters#html-reporter
+      - text: provides a dashboard filterable by the browser, passed, failed, skipped, flaky and more. Click a test to inspect errors, attachments and steps. It auto-opens only when failures occur; open manually with the command below.
+    - tablist:
+      - tab "npm" [selected]
+      - tab "yarn"
+      - tab "pnpm"
+    - tabpanel:
+      - code: npx playwright show-report
+      - button "Copy code to clipboard"
+    - paragraph:
+      - img "HTML Report"
+    - heading "Running the Example Test in UI ModeDirect link to Running the Example Test in UI Mode" [level=2]:
+      - text: ""
+      - link "Direct link to Running the Example Test in UI Mode":
+        - /url: "#running-the-example-test-in-ui-mode"
+        - text: ""
+    - paragraph:
+      - text: Run tests with
+      - link "UI Mode":
+        - /url: /docs/test-ui-mode
+      - text: for watch mode, live step view, time travel debugging and more.
+    - tablist:
+      - tab "npm" [selected]
+      - tab "yarn"
+      - tab "pnpm"
+    - tabpanel:
+      - code: npx playwright test --ui
+      - button "Copy code to clipboard"
+    - paragraph:
+      - img "UI Mode"
+    - paragraph:
+      - text: See the
+      - link "detailed guide on UI Mode":
+        - /url: /docs/test-ui-mode
+      - text: for watch filters, step details and trace integration.
+    - heading "Updating PlaywrightDirect link to Updating Playwright" [level=2]:
+      - text: ""
+      - link "Direct link to Updating Playwright":
+        - /url: "#updating-playwright"
+        - text: ""
+    - paragraph: "Update Playwright and download new browser binaries and their dependencies:"
+    - tablist:
+      - tab "npm" [selected]
+      - tab "yarn"
+      - tab "pnpm"
+    - tabpanel:
+      - code: npm install -D @playwright/test@latest npx playwright install --with-deps
+      - button "Copy code to clipboard"
+    - paragraph: "Check your installed version:"
+    - tablist:
+      - tab "npm" [selected]
+      - tab "yarn"
+      - tab "pnpm"
+    - tabpanel:
+      - code: npx playwright --version
+      - button "Copy code to clipboard"
+    - heading "System requirementsDirect link to System requirements" [level=2]:
+      - text: ""
+      - link "Direct link to System requirements":
+        - /url: "#system-requirements"
+        - text: ""
+    - list:
+      - listitem: "/Node\\\\.js: latest \\\\d+\\\\.x, \\\\d+\\\\.x or \\\\d+\\\\.x\\\\./"
+      - listitem: /Windows \\d+\\+, Windows Server \\d+\\+ or Windows Subsystem for Linux \\(WSL\\)\\./
+      - listitem: /macOS \\d+ \\(Ventura\\) or later\\./
+      - listitem: /Debian \\d+ \\/ \\d+, Ubuntu \\d+\\.\\d+ \\/ \\d+\\.\\d+ \\(x86-\\d+ or arm64\\)\\./
+    - heading "What's nextDirect link to What's next" [level=2]:
+      - text: ""
+      - link "Direct link to What's next":
+        - /url: "#whats-next"
+        - text: ""
+    - list:
+      - listitem:
+        - link "Write tests using web-first assertions, fixtures and locators":
+          - /url: /docs/writing-tests
+      - listitem:
+        - link "Run single or multiple tests; headed mode":
+          - /url: /docs/running-tests
+      - listitem:
+        - link "Generate tests with Codegen":
+          - /url: /docs/codegen-intro
+      - listitem:
+        - link "View a trace of your tests":
+          - /url: /docs/trace-viewer-intro
+    `);
+});
